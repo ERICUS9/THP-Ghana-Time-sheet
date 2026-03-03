@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THP-Ghana | Attendance System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <section id="login-view" class="view active">
+            <div class="card login-card">
+                <div class="card-header">
+                    <img src="images/logo.png" alt="THP Logo" class="logo">
+                    <h2>Staff Portal</h2>
+                    <p>Enter credentials to sign in</p>
+                </div>
+                <div class="form-group">
+                    <label>Staff ID</label>
+                    <input type="text" id="staff-id" placeholder="e.g. THP001">
+                    
+                    <label>Access Level</label>
+                    <select id="role">
+                        <option value="staff">Employee</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••">
+                    
+                    <button id="login-btn" class="btn btn-primary">Sign In</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="staff-view" class="view">
+            <div class="card dashboard-card">
+                <header class="view-header">
+                    <div>
+                        <h3>Hello, <span id="display-name">User</span></h3>
+                        <p id="live-clock" class="text-muted"></p>
+                    </div>
+                    <button class="btn-logout" id="logout-btn-staff">Logout</button>
+                </header>
+
+                <div class="status-grid">
+                    <div class="status-card">
+                        <span>Session Status</span>
+                        <strong id="status-text">Signed Out</strong>
+                    </div>
+                    <div class="status-card">
+                        <span>Hours Today</span>
+                        <strong id="hours-worked">0.00</strong>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <label>Select Your Unit</label>
+                    <select id="department">
+                        <option value="">-- Choose Unit --</option>
+                        <option value="Administration">Administration</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Programs">Programs</option>
+                        <option value="Transport">Transport</option>
+                        <option value="National Service">National Service</option>
+                    </select>
+                    <div class="btn-group">
+                        <button id="clock-in" class="btn btn-success">Clock In</button>
+                        <button id="clock-out" class="btn btn-danger" disabled>Clock Out</button>
+                    </div>
+                </div>
+
+                <div id="early-exit-panel" class="early-exit-box" style="display:none;">
+                    <h4>⚠️ Early Departure Reason</h4>
+                    <p>You have worked less than 8 hours. Please provide a reason:</p>
+                    <select id="exit-reason">
+                        <option value="">-- Choose Reason --</option>
+                        <option value="Sick Leave">Sick Leave</option>
+                        <option value="Official Permission">Official Permission</option>
+                        <option value="Family Emergency">Family Emergency</option>
+                        <option value="Medical Appointment">Medical Appointment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <textarea id="other-reason" placeholder="Please provide specific details..." style="display:none;"></textarea>
+                    <button id="confirm-exit" class="btn btn-primary">Submit & Clock Out</button>
+                </div>
+
+                <div class="table-container">
+                    <h4>Personal Attendance Logs</h4>
+                    <div class="scroll-box">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Unit</th>
+                                    <th>In</th>
+                                    <th>Out</th>
+                                    <th>Status (Reason)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin-view" class="view">
+            <div class="card dashboard-card wide">
+                <header class="view-header">
+                    <div>
+                        <h3>Admin Control Panel</h3>
+                        <p>Company-wide Records</p>
+                    </div>
+                    <button class="btn-logout" id="logout-btn-admin">Logout</button>
+                </header>
+
+                <div class="admin-controls">
+                    <button id="export-excel" class="btn-action">📊 Export CSV</button>
+                    <button id="print-report" class="btn-action">🖨️ Print PDF</button>
+                </div>
+
+                <div class="table-container">
+                    <div class="scroll-box">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Unit</th>
+                                    <th>In</th>
+                                    <th>Out</th>
+                                    <th>Status (Reason)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-history-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 The Hunger Project – Ghana • Attendance Management System</p>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
